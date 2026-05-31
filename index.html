@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoStock | Gestión Premium</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection">
+        <div class="login-card">
+            <div class="logo" style="justify-content: center; padding: 0; margin-bottom: 20px;">
+                <i data-lucide="leaf" style="color: #34c759;"></i>
+                <span>EcoStock</span>
+            </div>
+            
+            <div id="loginForm">
+                <h2>Bienvenido</h2>
+                <p>Ingresa tus credenciales para continuar</p>
+                
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Correo electrónico">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Contraseña">
+                </div>
+                
+                <button class="primary" style="width: 100%;" onclick="login()">Iniciar Sesión</button>
+                <p id="loginError" style="color: var(--danger); margin-top: 15px; font-size: 14px; min-height: 20px;"></p>
+                
+                <p style="margin-top: 20px; font-size: 14px;">
+                    ¿No tienes cuenta? <a href="#" onclick="toggleAuthMode()" style="color: var(--accent); text-decoration: none; font-weight: 600;">Regístrate</a>
+                </p>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <p>Únete a la gestión inteligente de inventarios</p>
+                
+                <div class="form-group">
+                    <input type="email" id="regEmail" placeholder="Correo electrónico">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regPassword" placeholder="Contraseña">
+                </div>
+                
+                <button class="primary" style="width: 100%;" onclick="register()">Registrarse</button>
+                
+                <p style="margin-top: 20px; font-size: 14px;">
+                    ¿Ya tienes cuenta? <a href="#" onclick="toggleAuthMode()" style="color: var(--accent); text-decoration: none; font-weight: 600;">Inicia Sesión</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP CONTAINER -->
+    <div id="appContainer" class="app-container" style="display: none;">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="leaf" style="color: #34c759;"></i>
+                <span>EcoStock</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="nav-link active" data-section="home">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="inventory">
+                        <i data-lucide="package"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="analytics">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Análisis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="settings">
+                        <i data-lucide="settings"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="user-profile">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="user" size="18"></i>
+                    </div>
+                    <div style="overflow: hidden;">
+                        <p id="userEmail" style="font-size: 13px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis;"></p>
+                    </div>
+                </div>
+                <a class="nav-link" onclick="logout()" style="color: var(--danger);">
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <button id="addBtn" class="primary" onclick="navigate('inventory')" style="display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="plus" size="18"></i>
+                        <span>Nuevo Producto</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SECTIONS -->
+            
+            <!-- HOME SECTION -->
+            <section id="home" class="app-section">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div class="card">
+                        <h3>Resumen de Stock</h3>
+                        <p id="stockAlert" style="color: var(--text-secondary); margin-top: 5px;">Cargando datos...</p>
+                        <div id="totalStock" style="margin-top: 20px; font-size: 48px; font-weight: 700;">0</div>
+                        <p style="font-size: 14px; font-weight: 600; color: var(--success); margin-top: 5px;">Total de productos</p>
+                    </div>
+                    <div class="card">
+                        <h3>Eficiencia</h3>
+                        <p style="color: var(--text-secondary); margin-top: 5px;">Productos seguros.</p>
+                        <div id="efficiencyRate" style="margin-top: 20px; font-size: 48px; font-weight: 700;">0%</div>
+                        <p id="efficiencyStatus" style="font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 5px;">Estado</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 30px;">
+                    <h2>Bienvenido de nuevo</h2>
+                    <p style="color: var(--text-secondary); margin-top: 10px; max-width: 600px;">
+                        Gestiona tu inventario con la elegancia y simplicidad que tu negocio merece. EcoStock te ayuda a prevenir el desperdicio y optimizar tus recursos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- INVENTORY SECTION -->
+            <section id="inventory" class="app-section" style="display: none;">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px;">Registrar Producto</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; align-items: flex-end;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Nombre del Producto</label>
+                            <input type="text" id="prodName" placeholder="Ej. Manzanas Orgánicas">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Fecha de Vencimiento</label>
+                            <input type="date" id="prodDate">
+                        </div>
+                        <button class="primary" onclick="addProduct()">Agregar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <h2>Lista de Inventario</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Buscar..." style="width: 200px; padding: 10px;">
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryBody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS SECTION -->
+            <section id="analytics" class="app-section" style="display: none;">
+                <div class="card">
+                    <h2>Análisis de Inventario</h2>
+                    <p style="color: var(--text-secondary); margin-top: 10px; margin-bottom: 30px;">Distribución de productos por estado.</p>
+                    <div style="height: 400px; width: 100%;">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS SECTION -->
+            <section id="settings" class="app-section" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <!-- Account Security -->
+                    <div class="card">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                            <i data-lucide="shield-check" style="color: var(--accent);"></i>
+                            <h2 style="margin-bottom: 0;">Seguridad de la Cuenta</h2>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">Actualiza tu contraseña para mantener tu cuenta segura.</p>
+                        
+                        <div class="form-group">
+                            <label>Contraseña Actual</label>
+                            <input type="password" id="currentPass" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Nueva Contraseña</label>
+                            <input type="password" id="newPass" placeholder="Mínimo 6 caracteres">
+                        </div>
+                        <button class="primary" style="width: 100%;" onclick="changePassword()">Actualizar Contraseña</button>
+                    </div>
+
+                    <!-- App Preferences -->
+                    <div class="card">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                            <i data-lucide="sliders" style="color: var(--accent);"></i>
+                            <h2 style="margin-bottom: 0;">Preferencias</h2>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <span>Modo Oscuro</span>
+                                <input type="checkbox" style="width: auto;" id="darkModeToggle">
+                            </label>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Cambia el tema visual de la aplicación.</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <span>Notificaciones de Vencimiento</span>
+                                <input type="checkbox" checked style="width: auto;">
+                            </label>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Recibe avisos cuando un producto esté por vencer.</p>
+                        </div>
+
+                        <div style="margin-bottom: 0;">
+                            <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <span>Reportes Semanales</span>
+                                <input type="checkbox" style="width: auto;">
+                            </label>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Envío automático de resumen por correo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Help & Info -->
+                    <div class="card" style="grid-column: span 2;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                            <i data-lucide="help-circle" style="color: var(--accent);"></i>
+                            <h2 style="margin-bottom: 0;">Ayuda y Soporte</h2>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            <div style="padding: 15px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
+                                <h4 style="margin-bottom: 5px;">Guía de Usuario</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Aprende a usar EcoStock.</p>
+                            </div>
+                            <div style="padding: 15px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
+                                <h4 style="margin-bottom: 5px;">Contactar Soporte</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Estamos para ayudarte.</p>
+                            </div>
+                            <div style="padding: 15px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
+                                <h4 style="margin-bottom: 5px;">Términos y Privacidad</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Legal y seguridad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

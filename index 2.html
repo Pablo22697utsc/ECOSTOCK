@@ -6,43 +6,51 @@
 <title>EcoStock</title>
 
 <style>
+    
 
 /* ===== VARIABLES ===== */
 :root{
 --primary:#2e7d32;
 --secondary:#4caf50;
---bg:#f4f7f6;
+--bg:#f5f7f6;
+--card:#ffffff;
+--text:#1f2937;
+--gray:#6b7280;
+--border:#e5e7eb;
+
 --danger:#e53935;
 --warning:#fbc02d;
 --success:#43a047;
 }
-footer{
-border-top:4px solid #4caf50;
-}
+
 /* ===== GENERAL ===== */
 body{
-font-family:Segoe UI;
+font-family: 'Segoe UI', sans-serif;
 margin:0;
 background:var(--bg);
+color:var(--text);
 }
 
+/* CONTENEDOR */
 .container{
-max-width:900px;
+max-width:1000px;
 margin:auto;
-padding:20px;
+padding:25px;
 }
 
 /* ===== HEADER ===== */
 header{
 background:var(--primary);
 color:white;
-padding:15px;
+padding:16px;
 text-align:center;
 position:relative;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
 }
 
+/* BOTÓN MENÚ */
 .menuBtn{
-font-size:24px;
+font-size:22px;
 background:none;
 border:none;
 color:white;
@@ -52,89 +60,327 @@ left:15px;
 top:12px;
 }
 
-/* ===== SIDEBAR ===== */
+/* ===== SIDEBAR PRO ===== */
 .sidebar{
 height:100%;
 width:0;
 position:fixed;
 top:0;
 left:0;
-background:var(--primary);
+background:#1b5e20;
 overflow-x:hidden;
-transition:0.4s;
+transition:0.3s;
 padding-top:60px;
 z-index:1000;
+box-shadow:4px 0 15px rgba(0,0,0,0.2);
 }
 
 .sidebar a{
 display:block;
 color:white;
-padding:15px;
+padding:14px 20px;
 text-decoration:none;
-font-size:18px;
-cursor:pointer;
+font-size:16px;
+transition:0.2s;
 }
 
 .sidebar a:hover{
-background:var(--secondary);
+background:#2e7d32;
+padding-left:25px;
 }
 
 /* ===== BREADCRUMB ===== */
 .breadcrumb{
-background:#ddd;
-padding:8px;
+background:#eef2f1;
+padding:10px 20px;
 font-size:14px;
+color:var(--gray);
+border-bottom:1px solid var(--border);
 }
 
-/* ===== CARDS ===== */
+/* ===== CARDS PRO ===== */
 .card{
-background:white;
-padding:20px;
-border-radius:8px;
+background:var(--card);
+padding:25px;
+border-radius:14px;
 margin-bottom:20px;
-box-shadow:0 3px 6px rgba(0,0,0,0.1);
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+border:1px solid var(--border);
+transition:0.2s;
 }
 
-input,select,button{
-padding:10px;
-margin:5px;
-border-radius:4px;
-border:1px solid #ccc;
+.card:hover{
+transform:translateY(-3px);
 }
 
+/* TITULOS */
+h2{
+margin-bottom:10px;
+color:var(--primary);
+}
+
+h3{
+color:var(--gray);
+}
+
+/* ===== INPUTS PRO ===== */
+input, select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid var(--border);
+background:#f9fafb;
+transition:0.2s;
+}
+
+input:focus, select:focus{
+border-color:var(--secondary);
+background:white;
+box-shadow:0 0 6px rgba(76,175,80,0.3);
+outline:none;
+}
+
+/* ===== BOTONES PRO ===== */
 button{
-background:var(--secondary);
-color:white;
+padding:12px;
+border-radius:10px;
 border:none;
-cursor:pointer;
+background:linear-gradient(135deg,var(--secondary),var(--primary));
+color:white;
 font-weight:bold;
+cursor:pointer;
+transition:0.3s;
 }
 
 button:hover{
-background:var(--primary);
+transform:scale(1.03);
+background:linear-gradient(135deg,#66bb6a,#2e7d32);
 }
 
-/* ===== TABLA ===== */
+/* ===== TABLA PRO ===== */
 table{
 width:100%;
 border-collapse:collapse;
+margin-top:10px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#f1f5f4;
+color:#374151;
+font-weight:600;
 }
 
 th,td{
-padding:10px;
-border-bottom:1px solid #ddd;
+padding:12px;
+text-align:left;
+border-bottom:1px solid var(--border);
 }
 
+/* Hover filas */
+tr:hover{
+background:#f9fafb;
+}
+
+/* ===== STATUS ===== */
 .status-pill{
-padding:5px 10px;
+padding:6px 12px;
 border-radius:20px;
-color:white;
 font-size:12px;
+font-weight:bold;
 }
 
-.status-red{background:var(--danger);}
-.status-yellow{background:var(--warning); color:black;}
-.status-green{background:var(--success);}
+.status-red{
+background:#fdecea;
+color:#b71c1c;
+}
+
+.status-yellow{
+background:#fff8e1;
+color:#8d6e00;
+}
+
+.status-green{
+background:#e8f5e9;
+color:#1b5e20;
+}
+
+/* ===== LOGIN PRO ===== */
+#loginSection{
+display:flex;
+justify-content:center;
+align-items:center;
+height:90vh;
+background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+}
+
+#loginSection .card{
+max-width:420px;
+border-top:5px solid var(--primary);
+text-align:center;
+}
+
+/* MENSAJES */
+#loginError{
+color:var(--danger);
+font-size:14px;
+}
+
+/* RECOVER */
+#recoverBox{
+background:#f1f8f4;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+border-left:4px solid var(--secondary);
+}
+
+/* LINKS */
+a{
+color:var(--primary);
+font-weight:600;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* FOOTER */
+footer{
+border-top:4px solid var(--secondary);
+}
+
+/* ===== LOGIN ULTRA PRO ===== */
+
+#loginSection{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+}
+
+/* 🔥 FRUTAS FLOTANDO */
+.fruit{
+position:absolute;
+font-size:40px;
+opacity:0.15;
+animation:float 6s ease-in-out infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-30px);}
+100%{transform:translateY(0);}
+}
+
+/* CONTENEDOR GENERAL */
+.login-wrapper{
+display:flex;
+width:900px;
+height:500px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 25px 60px rgba(0,0,0,0.2);
+}
+
+/* LADO IZQUIERDO */
+.login-left{
+flex:1;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+}
+
+.login-left h1{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.login-left p{
+opacity:0.9;
+font-size:14px;
+}
+
+/* LADO DERECHO */
+.login-right{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+background:white;
+}
+
+/* CARD */
+.login-card{
+width:80%;
+max-width:300px;
+text-align:center;
+}
+
+/* INPUTS */
+.login-card input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid var(--border);
+background:#f9fafb;
+transition:0.2s;
+}
+
+.login-card input:focus{
+border-color:var(--secondary);
+box-shadow:0 0 8px rgba(76,175,80,0.4);
+background:white;
+}
+
+/* BOTÓN */
+.login-card button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+background:linear-gradient(135deg,var(--secondary),var(--primary));
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-card button:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(76,175,80,0.4);
+}
+
+/* DIVIDER */
+.divider{
+height:1px;
+background:linear-gradient(to right,transparent,#ccc,transparent);
+margin:20px 0;
+}
+
+/* ERROR */
+#loginError{
+color:var(--danger);
+font-size:13px;
+margin-top:5px;
+}
+
+
 
 </style>
 </head>
@@ -180,36 +426,54 @@ Inicio
 
 <!-- LOGIN -->
 <section id="loginSection">
+<span class="fruit" style="top:10%; left:20%;">🍎</span>
+<span class="fruit" style="top:30%; left:70%;">🍌</span>
+<span class="fruit" style="top:60%; left:10%;">🍇</span>
+<span class="fruit" style="top:80%; left:50%;">🥑</span>
+<span class="fruit" style="top:20%; left:85%;">🥕</span>
+<span class="fruit" style="top:75%; left:75%;">🥦</span>
+<span class="fruit" style="top:50%; left:40%;">🍉</span>
+<span class="fruit" style="top:15%; left:55%;">🍊</span>
 
-<div class="card">
-<h2>Iniciar Sesión</h2>
+<div class="login-wrapper">
 
-<input id="user" placeholder="Correo">
-<input id="pass" type="password" placeholder="Contraseña">
+<!-- LADO IZQUIERDO (BRANDING) -->
+<div class="login-left">
+    <h1>🌱 EcoStock</h1>
+    <p>Gestiona tu inventario de forma inteligente, evita pérdidas y mejora tu control.</p>
+</div>
 
+<!-- LADO DERECHO (FORM) -->
+<div class="login-right">
 
+    <div class="login-card">
 
+        <h2>Iniciar Sesión</h2>
 
-<button onclick="login()">Ingresar</button>
-<p id="loginError" style="color:red;"></p>
+        <input id="user" placeholder="Correo">
+        <input id="pass" type="password" placeholder="Contraseña">
 
-<hr>
-<h3>Registrarse</h3>
+        <button onclick="login()">Ingresar</button>
+        <p id="loginError"></p>
 
-<input id="emailReg" placeholder="Correo">
-<input id="passReg" type="password" placeholder="Contraseña">
-<input id="confirmPassReg" type="password" placeholder="Confirmar contraseña">
+        <div class="divider"></div>
 
+        <h3>Crear cuenta</h3>
 
+        <input id="emailReg" placeholder="Correo">
+        <input id="passReg" type="password" placeholder="Contraseña">
+        <input id="confirmPassReg" type="password" placeholder="Confirmar contraseña">
 
+        <button onclick="register()">Registrarse</button>
 
-<button onclick="register()">Crear cuenta</button>
-<p id="regMsg"></p>
+    </div>
 
+</div>
 
 </div>
 
 </section>
+
 <p style="margin-top:10px;">
 <a href="#" onclick="mostrarRecuperar()">¿Olvidaste tu contraseña?</a>
 </p>
